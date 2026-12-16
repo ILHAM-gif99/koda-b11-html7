@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+}
+
+body > div {
+    background-color: black;
+    height: fit-content;
+    width: fit-content;
+    margin: 20px;
+    border-radius: 20px;
+}
+
+.display{
+    position: relative;
+    background-color: black;
+    height: 500px;
+    border-radius: 16px;
+}
+
+.isi{
+    position: absolute;
+    bottom: -40px;
+    right: 30px;
+    font-size: 70px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.calc{
+    display: grid;
+    border-radius: 12px;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(5, 100px);
+    padding: 20px;
+    gap: 20px;
+}
+
+.operasi{
+    background-color: #ff7700;
+    color: #ffff;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.angka{
+    font-size: 20px;
+    border-radius: 50%;
+    font-weight: bold;
+    border: none;
+    color: white;
+    background-color: black;
+}
+
+.angka:hover{
+    font-size: 20px;
+    border-radius: 50%;
+    font-weight: bold;
+    border: none;
+    color: white;
+    background-color: gray;
+}
+
+.operasi:hover{
+    background-color: #ffa75a;
+    color: #ffff;
+    border-radius: 50%;
+    font-size: 20px;
+}
