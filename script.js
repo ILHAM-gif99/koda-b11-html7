@@ -1,25 +1,24 @@
 const data = JSON.parse(window.localStorage.getItem("calc")) || []
-const isi = document.getElementById("isi")
-const button = document.querySelectorAll("button")
-
-button.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        if (btn.textContent === "AC") {
-            isi.textContent = ""
-        } else if (btn.textContent === "DEL") {
-            isi.textContent = isi.textContent.slice(0, -1)
-            if (isi.textContent.length === 0) {
-                isi.textContent = ""
+const isi = $("#isi")
+$("button").each(function () {
+    $(this).on("click", () => {
+        const btn = $(this).text()
+        if (btn === "AC") {
+            isi.text("0")
+        } else if (btn === "DEL") {
+            isi.text(isi.text().slice(0, -1))
+            if (isi.text().length === 0) {
+                isi.text("0")
             }
-        } else if (btn.textContent === "%") {
-            isi.textContent = Number(isi.textContent) / 100
+        } else if (btn === "%") {
+            isi.text(Number(isi.text()) / 100)
         }
-        else if (btn.textContent === "=") {
-            isi.textContent = eval(isi.textContent)
-        } else if (isi.textContent === 0) {
-            isi.textContent = btn.textContent
+        else if (btn === "=") {
+            isi.text(eval(isi.text()))
+        } else if (isi.text() === 0) {
+            isi.text(btn)
         } else {
-            isi.textContent += btn.textContent
+            isi.text(isi.text() + btn)
         }
     })
 })
